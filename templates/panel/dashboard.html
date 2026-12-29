@@ -1,0 +1,44 @@
+﻿{% extends 'panel/base.html' %}{% block title %}Overview{% endblock %}{% block content %}
+<div class="panel-title panel-title-rich"><div><span class="panel-kicker"><i class="bi bi-grid"></i> Operations overview</span><h1>Good to see you, {{ user.first_name|default:user.username }}.</h1><p>{% if is_rider %}Here is your assigned delivery activity.{% else %}Here's what is happening at Copper Courtyard today.{% endif %}</p></div><a href="{% url 'panel_orders' %}" class="btn btn-primary"><i class="bi bi-receipt me-1"></i> {% if is_rider %}Assigned orders{% else %}View orders{% endif %} <i class="bi bi-arrow-up-right ms-1"></i></a></div>
+{% if is_rider %}
+<div class="panel-hero panel-hero-rich rider-overview-hero">
+ <div class="hero-inside"><span class="eyebrow">Rider workspace</span><h2>Every delivery, right on track.</h2><p>Open an assigned order for its delivery details and status updates.</p><a href="{% url 'panel_delivery' %}" class="btn btn-light btn-sm mt-3"><i class="bi bi-truck me-1"></i> My deliveries</a></div>
+ <div class="hero-stat"><span class="hero-stat-icon"><i class="bi bi-bag-check"></i></span><strong>{{ rider_assigned_count|add:rider_out_count }}</strong><span>Active deliveries</span></div>
+</div>
+<div class="kpis dashboard-kpis rider-kpis">
+ <div class="kpi"><span class="kpi-icon"><i class="bi bi-box-seam"></i></span><span>Assigned</span><strong>{{ rider_assigned_count }}</strong><small>Ready for pickup</small></div>
+ <div class="kpi"><span class="kpi-icon kpi-copper"><i class="bi bi-bicycle"></i></span><span>On the way</span><strong>{{ rider_out_count }}</strong><small>Currently out for delivery</small></div>
+ <div class="kpi"><span class="kpi-icon"><i class="bi bi-check2-circle"></i></span><span>Delivered</span><strong>{{ rider_delivered_count }}</strong><small>Completed deliveries</small></div>
+</div>
+<section class="quick-action-section"><h3>Quick actions</h3><div class="quick-actions rider-quick-actions">
+ <a href="{% url 'panel_orders' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-receipt"></i></span><span><strong>Assigned orders</strong><small>View order details</small></span><i class="bi bi-arrow-up-right"></i></a>
+ <a href="{% url 'panel_delivery' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-truck"></i></span><span><strong>My deliveries</strong><small>Check delivery status</small></span><i class="bi bi-arrow-up-right"></i></a>
+ <a href="{% url 'panel_attendance' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-clock"></i></span><span><strong>Attendance</strong><small>Check in or out</small></span><i class="bi bi-arrow-up-right"></i></a>
+</div></section>
+<div class="paper rider-recent-orders"><div class="d-flex align-items-center justify-content-between mb-3"><div><h3 class="mb-0">My assigned orders</h3><p class="small mb-0">Only deliveries assigned to your account</p></div><a class="panel-edit-btn" href="{% url 'panel_orders' %}">View all <i class="bi bi-arrow-right"></i></a></div>
+ <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead><tbody>{% for o in recent %}<tr><td><a href="{% url 'panel_order' o.pk %}">{{ o.order_number }}</a></td><td>{{ o.customer }}</td><td><span class="status status-{{ o.order_status|lower }}">{{ o.get_order_status_display }}</span></td><td>₹{{ o.total_amount }}</td></tr>{% empty %}<tr><td colspan="4"><div class="panel-empty"><i class="bi bi-truck"></i><h4>No assigned deliveries</h4><p>Your assigned orders will appear here.</p></div></td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% else %}
+<div class="panel-hero panel-hero-rich">
+ <div class="hero-inside"><span class="eyebrow">Kitchen &amp; service</span><h2>Make every order count.</h2><p>Manage reservations, kitchen progress and delivery in one workspace.</p><a href="{% url 'panel_bookings' %}" class="btn btn-light btn-sm mt-3"><i class="bi bi-calendar-check me-1"></i> Manage reservations</a></div>
+ <div class="hero-stat"><span class="hero-stat-icon"><i class="bi bi-fire"></i></span><strong>{{ kitchen_count }}</strong><span>Active kitchen orders</span></div>
+</div>
+<div class="kpis dashboard-kpis">
+ {% if user.manager %}<div class="kpi"><span class="kpi-icon"><i class="bi bi-wallet2"></i></span><span>Verified revenue</span><strong>₹{{ revenue|floatformat:2 }}</strong><small>Refunds ₹{{ refund_total|floatformat:2 }}</small></div>{% endif %}
+ <div class="kpi"><span class="kpi-icon"><i class="bi bi-receipt"></i></span><span>Total orders</span><strong>{{ order_count }}</strong><small>All placed orders</small></div>
+ <div class="kpi"><span class="kpi-icon kpi-copper"><i class="bi bi-hourglass-split"></i></span><span>Awaiting payment</span><strong>{{ pending_count }}</strong><small>Verification required</small></div>
+ <div class="kpi"><span class="kpi-icon"><i class="bi bi-check2-circle"></i></span><span>Completed</span><strong>{{ completed_count }}</strong><small>Served or delivered</small></div>
+ <div class="kpi"><span class="kpi-icon kpi-copper"><i class="bi bi-calendar-event"></i></span><span>Pending reservations</span><strong>{{ bookings_count }}</strong><small>Need table assignment</small></div>
+</div>
+<section class="quick-action-section"><h3>Quick actions</h3><div class="quick-actions">
+ {% if user.manager %}<a href="{% url 'catalog_add' 'menu' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-plus-lg"></i></span><span><strong>Add dish</strong><small>Manage your menu</small></span><i class="bi bi-arrow-up-right"></i></a><a href="{% url 'panel_payments' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-credit-card"></i></span><span><strong>Payments</strong><small>Verify UPI receipts</small></span><i class="bi bi-arrow-up-right"></i></a>{% else %}<a href="{% url 'panel_orders' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-fire"></i></span><span><strong>Kitchen</strong><small>Process paid orders</small></span><i class="bi bi-arrow-up-right"></i></a><a href="{% url 'panel_attendance' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-clock"></i></span><span><strong>Attendance</strong><small>Check in or out</small></span><i class="bi bi-arrow-up-right"></i></a>{% endif %}
+ <a href="{% url 'panel_bookings' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-calendar-check"></i></span><span><strong>Reservations</strong><small>Find available tables</small></span><i class="bi bi-arrow-up-right"></i></a>
+ <a href="{% url 'catalog' 'ingredients' %}" class="quick-action"><span class="quick-icon"><i class="bi bi-box-seam"></i></span><span><strong>Inventory</strong><small>Check ingredient stock</small></span><i class="bi bi-arrow-up-right"></i></a>
+</div></section>
+<div class="row g-4 mt-1"><div class="col-xl-8"><div class="paper"><div class="d-flex align-items-center justify-content-between mb-3"><div><h3 class="mb-0">Recent orders</h3><p class="small mb-0">Latest customer activity</p></div><a class="panel-edit-btn" href="{% url 'panel_orders' %}">View all <i class="bi bi-arrow-right"></i></a></div>
+ <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead><tbody>{% for o in recent %}<tr><td><a href="{% url 'panel_order' o.pk %}">{{ o.order_number }}</a></td><td>{{ o.customer }}</td><td><span class="status status-{{ o.order_status|lower }}">{{ o.get_order_status_display }}</span></td><td>₹{{ o.total_amount }}</td></tr>{% empty %}<tr><td colspan="4"><div class="panel-empty"><i class="bi bi-receipt"></i><h4>No orders yet</h4><p>Orders will appear here when customers check out.</p></div></td></tr>{% endfor %}</tbody></table></div></div></div>
+ <div class="col-xl-4"><div class="paper"><div class="section-card-heading"><span class="quick-icon"><i class="bi bi-box-seam"></i></span><h3>Low-stock ingredients</h3></div>{% for i in low_stock %}<div class="receipt-row"><span>{{ i.name }}</span><strong>{{ i.stock_quantity }} {{ i.unit }}</strong></div>{% empty %}<div class="stock-ok"><i class="bi bi-check-circle-fill"></i> No low-stock alerts.</div>{% endfor %}<a class="text-link" href="{% url 'catalog' 'ingredients' %}">View inventory →</a></div>
+  <div class="paper mt-3"><div class="section-card-heading"><span class="quick-icon"><i class="bi bi-star"></i></span><h3>Guest experience</h3></div>{% if average %}<div class="rating">{{ average|floatformat:1 }} <span>★</span></div><p class="muted">Average review rating</p>{% else %}<p class="muted">No reviews yet.</p>{% endif %}<a class="text-link" href="{% url 'panel_feedback' %}">View feedback →</a></div>
+ </div></div>
+{% endif %}
+{% endblock %}

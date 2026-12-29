@@ -1,0 +1,25 @@
+{% load static %}
+<section class="section environment-section">
+  <div class="container-xl environment-grid">
+    <div class="environment-copy" data-animate>
+      <span class="eyebrow">The setting</span>
+      <h2>Space to<br>slow down.</h2>
+      <p>Warm textures, soft light and a table set for conversation. An inviting setting for everything from a quick lunch to catching up with family and friends.</p>
+      <ul class="environment-list">
+        <li><i class="bi bi-heart"></i><span>Intimate dining</span></li>
+        <li><i class="bi bi-people"></i><span>Family gatherings</span></li>
+        <li><i class="bi bi-cup-hot"></i><span>Fresh vegetarian food</span></li>
+        <li><i class="bi bi-calendar-heart"></i><span>Special occasions</span></li>
+      </ul>
+      <a href="{% url 'bookings' %}" class="text-link editor-link">Find your table <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+    <figure class="environment-main editorial-image" data-animate>
+      <img src="{% static 'img/dining-room.png' %}" alt="Illustrative warm restaurant table beside a sunlit window" width="800" height="1000" loading="lazy">
+    </figure>
+    <div class="environment-side" data-animate>
+      <div><span class="eyebrow">Our environment</span><h3>A place to feel at home.</h3></div>
+      <figure class="editorial-image environment-small"><img src="{% static 'img/courtyard-interior.png' %}" alt="Illustrative restaurant dining room with green seating and warm brass lighting" width="960" height="540" loading="lazy"></figure>
+      <span class="image-caption"><i class="bi bi-dot"></i> Thoughtful dining · Warm hospitality</span>
+    </div>
+  </div>
+</section>

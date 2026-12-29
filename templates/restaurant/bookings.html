@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Reserve a table | Copper Courtyard{% endblock %}
+{% block content %}
+<div class="page-banner"><div class="container-xl">
+  <span class="eyebrow">Make time together</span><h1>Reserve a table</h1>
+  <p>Find your preferred time, choose a table, and request a reservation.</p>
+</div></div>
+<section class="container-xl section">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="paper">
+        <h3><i class="bi bi-calendar-check me-2"></i>Your visit</h3>
+        <p class="muted">Availability is calculated for your chosen time in India (IST).</p>
+        <form method="get" action="{% url 'bookings' %}">
+          {% include 'restaurant/form_fields.html' %}
+          <button class="btn btn-primary w-100" type="submit"><i class="bi bi-search me-2"></i>Check availability</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="paper reservation-area">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+          <div><h3>Choose your table</h3><p class="muted mb-0">Availability for a reservation, not the current dining room.</p></div>
+          {% if slot %}<span class="status status-available">{{ available_count }} available</span>{% endif %}
+        </div>
+        {% if slot %}
+          <div class="reservation-slot-summary mb-3">
+            <i class="bi bi-calendar3"></i>
+            <div><strong>{{ slot.start_at|date:"d M Y, g:i a" }} – {{ slot.end_at|date:"d M Y, g:i a" }}</strong><div class="muted">{{ slot.guest_count }} guest{{ slot.guest_count|pluralize }} · IST</div></div>
+          </div>
+          <div class="reservation-grid">
+            {% for c in cards %}
+              <article class="reservation-card reservation-{{ c.status|lower }}">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="reservation-icon"><i class="bi bi-grid-3x2-gap"></i></span>
+                  <div><strong>Table {{ c.table.table_number }}</strong><small class="d-block muted">{{ c.table.capacity }} seats</small></div>
+                </div>
+                <span class="status status-{{ c.status|lower }}">{{ c.label }}</span>
+                {% if c.status == 'AVAILABLE' %}
+                  <form method="post" action="{% url 'bookings' %}">
+                    {% csrf_token %}{% include 'restaurant/reservation_slot_fields.html' %}
+                    <button class="btn btn-outline-dark btn-sm w-100" type="submit" name="table" value="{{ c.table.pk }}">Request this table</button>
+                  </form>
+                {% elif c.status == 'TOO_SMALL' %}<small class="muted">Not enough seats</small>
+                {% elif c.status == 'RESERVED' %}<small class="muted">Unavailable for your time</small>
+                {% else %}<small class="muted">Currently unavailable</small>{% endif %}
+              </article>
+            {% empty %}
+              <p class="muted">No tables have been configured yet.</p>
+            {% endfor %}
+          </div>
+          {% if available_count %}
+            <form method="post" action="{% url 'bookings' %}" class="mt-3">
+              {% csrf_token %}{% include 'restaurant/reservation_slot_fields.html' %}
+              <button class="btn btn-primary" type="submit">Request any suitable table</button>
+            </form>
+          {% else %}
+            <p class="alert alert-warning mb-0 mt-3">No suitable tables for this time. Try another time or guest count.</p>
+          {% endif %}
+          <p class="small muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Requests are not guaranteed until restaurant staff approves them. Availability is checked again before submission and approval.</p>
+        {% else %}
+          <div class="reservation-placeholder"><i class="bi bi-calendar-event"></i><h4>Choose a date and time</h4><p>Enter the start and end of your visit and the number of guests, then check availability.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="mt-5">
+    <h3>Your reservations</h3>
+    {% for b in bookings %}
+      <div class="paper mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <strong>{{ b }}</strong>
+          <span class="status status-{{ b.booking_status|lower }}">{{ b.get_booking_status_display }}</span>
+        </div>
+        <p class="mt-2">{{ b.start_at|date:"d M Y, g:i a" }} – {{ b.end_at|date:"d M Y, g:i a" }} ·
+          {% if b.booking_status == 'PENDING' %}
+            {% if b.table %}Preferred: {{ b.table }} (awaiting approval){% else %}Awaiting table assignment{% endif %}
+          {% else %}{{ b.table|default:"No table assigned" }}{% endif %}
+        </p>
+        {% if b.booking_status == 'APPROVED' %}<p class="small mb-2"><i class="bi bi-check-circle-fill text-success me-1"></i>Reserved for your approved time slot.</p>{% endif %}
+        {% if b.booking_status == 'PENDING' or b.booking_status == 'APPROVED' %}
+          <form method="post" action="{% url 'cancel_booking' b.pk %}">
+            {% csrf_token %}<button class="btn btn-outline-danger btn-sm">Cancel request</button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}<p class="muted">No reservations yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

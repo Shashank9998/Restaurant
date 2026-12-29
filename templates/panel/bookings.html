@@ -1,0 +1,89 @@
+{% extends 'panel/base.html' %}
+{% block title %}Tables & Reservations{% endblock %}
+{% block content %}
+<div class="panel-title">
+  <div><h1>Tables & reservations</h1><p>Manage reservations by time slot, occupancy and cleaning.</p></div>
+</div>
+<div class="paper mb-4">
+  <form method="get" class="reservation-filter" action="{% url 'panel_bookings' %}">
+    <div class="reservation-filter-fields">{% include 'restaurant/form_fields.html' with form=slot_form %}</div>
+    <div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" type="submit"><i class="bi bi-calendar-check me-2"></i>View slot</button><a class="btn btn-outline-dark" href="{% url 'panel_bookings' %}">Next 90 minutes</a></div>
+  </form>
+  {% if slot_form.errors %}<p class="small text-danger mt-3 mb-0">Invalid time filter. Showing the next 90 minutes instead.</p>{% endif %}
+  <div class="reservation-slot-summary mt-3"><i class="bi bi-clock"></i><div><strong>{{ slot_start|date:"d M Y, g:i a" }} – {{ slot_end|date:"d M Y, g:i a" }}</strong><div class="muted">Selected slot (IST). Physical status also shown for current operations.</div></div></div>
+</div>
+<div class="reservation-kpis mb-4">
+  <div class="kpi"><span>Available</span><strong>{{ counts.available }}</strong></div>
+  <div class="kpi"><span>Reserved</span><strong>{{ counts.reserved }}</strong></div>
+  <div class="kpi"><span>Occupied</span><strong>{{ counts.occupied }}</strong></div>
+  <div class="kpi"><span>Cleaning</span><strong>{{ counts.cleaning }}</strong></div>
+</div>
+<div class="reservation-grid panel-reservation-grid">
+  {% for c in cards %}
+    <article class="paper reservation-card reservation-{{ c.status|lower }}">
+      <div class="d-flex align-items-center gap-2">
+        <span class="reservation-icon"><i class="bi bi-grid-3x2-gap"></i></span>
+        <div><h3 class="mb-0">Table {{ c.table.table_number }}</h3><small class="muted">{{ c.table.capacity }} seats</small></div>
+      </div>
+      <div><span class="status status-{{ c.status|lower }}">{{ c.label }}</span> <small class="muted">Selected slot</small></div>
+      <div class="small">Physical state: <span class="status status-{{ c.table.table_status|lower }}">{{ c.table.get_table_status_display }}</span></div>
+      {% if c.conflicts %}
+        <div class="reservation-next">
+          <strong>Reservations in this slot</strong>
+          {% for b in c.conflicts %}<div>{{ b.start_at|date:"d M, g:i a" }} – {{ b.end_at|date:"d M, g:i a" }} · #{{ b.pk }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% if c.next_booking and not c.next_in_slot %}
+        <div class="reservation-next"><strong><i class="bi bi-calendar-event me-1"></i>Reserved next</strong><div>{{ c.next_booking.start_at|date:"d M, g:i a" }} – {{ c.next_booking.end_at|date:"d M, g:i a" }}</div></div>
+      {% elif not c.conflicts %}
+        <small class="muted">No upcoming approved reservation.</small>
+      {% endif %}
+      {% if c.table.table_status == 'CLEANING' %}
+        <form method="post" action="{% url 'table_clean' c.table.pk %}">{% csrf_token %}<button class="btn btn-outline-dark btn-sm">Mark cleaned</button></form>
+      {% endif %}
+    </article>
+  {% empty %}<p class="muted">No restaurant tables configured.</p>{% endfor %}
+</div>
+<div class="paper mt-4">
+  <h3>Reservation requests</h3>
+  <p class="muted">Only tables that fit the guests and have no conflicting reservation are offered for approval.</p>
+  <div class="table-responsive reservation-requests">
+    <table class="table align-middle">
+      <thead><tr><th>Booking</th><th>Guest & slot</th><th>Table</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        {% with b=r.booking %}
+        <tr>
+          <td data-label="Booking">#{{ b.pk }}</td>
+          <td data-label="Guest &amp; slot">{{ b.customer }} · {{ b.guest_count }} guests<br><small>{{ b.start_at|date:'d M Y, g:i a' }} – {{ b.end_at|date:'d M Y, g:i a' }}</small></td>
+          <td data-label="Table">{% if b.booking_status == 'PENDING' and b.table %}<span class="muted">Preferred:</span> {{ b.table }}{% else %}{{ b.table|default:'Not assigned' }}{% endif %}</td>
+          <td data-label="Status"><span class="status status-{{ b.booking_status|lower }}">{{ b.get_booking_status_display }}</span>{% if r.expired and b.booking_status == 'PENDING' or r.expired and b.booking_status == 'APPROVED' %}<small class="d-block text-danger">Slot ended</small>{% endif %}</td>
+          <td data-label="Action">
+          {% if b.booking_status == 'PENDING' or b.booking_status == 'APPROVED' or b.booking_status == 'SEATED' %}
+            <form class="action-form" method="post" action="{% url 'update_booking' b.pk %}">
+              {% csrf_token %}
+              {% if b.booking_status == 'PENDING' %}
+                {% if r.choices %}
+                  <select class="form-select form-select-sm mb-2" name="table" aria-label="Assign available table for booking {{ b.pk }}">
+                    {% for t in r.choices %}<option value="{{ t.pk }}"{% if t.pk == b.table_id %} selected{% endif %}>{{ t }}{% if t.pk == b.table_id %} · Preferred{% endif %}</option>{% endfor %}
+                  </select>
+                  <button name="status" value="APPROVED" class="btn btn-success btn-sm mb-1">Approve</button>
+                {% else %}<small class="d-block muted mb-1">No suitable table for this slot.</small>{% endif %}
+              {% elif b.booking_status == 'APPROVED' %}
+                {% if r.can_seat %}<button name="status" value="SEATED" class="btn btn-primary btn-sm mb-1">Seat guests</button>
+                {% else %}<small class="d-block muted mb-1">Seating available during the reserved time if the table is clean and free.</small>{% endif %}
+              {% else %}
+                <button name="status" value="COMPLETED" class="btn btn-primary btn-sm mb-1">Vacate</button>
+              {% endif %}
+              {% if b.booking_status != 'SEATED' %}<button name="status" value="CANCELLED" class="btn btn-outline-danger btn-sm mb-1">Cancel</button>{% endif %}
+            </form>
+          {% endif %}
+          </td>
+        </tr>
+        {% endwith %}
+      {% empty %}<tr><td colspan="5">No reservations.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

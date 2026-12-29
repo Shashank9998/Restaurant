@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+{% block title %}Your profile | Copper Courtyard{% endblock %}
+{% block content %}
+<section class="profile-page container-xl section">
+  <div class="profile-heading">
+    <div><span class="eyebrow">Your account</span><h1>Profile &amp; preferences</h1><p>Keep your contact and delivery details up to date for a smoother visit.</p></div>
+    <a class="profile-orders-link" href="{% url 'orders' %}"><i class="bi bi-receipt"></i> View my orders <i class="bi bi-arrow-up-right"></i></a>
+  </div>
+  <div class="profile-layout">
+    <aside class="profile-summary paper">
+      <div class="profile-avatar">{{ user.first_name|default:user.email|slice:':1'|upper }}</div>
+      <h2>{{ user.get_full_name|default:user.email }}</h2>
+      <p>{{ user.email }}</p>
+      <div class="profile-summary-divider"></div>
+      <div class="profile-summary-row"><i class="bi bi-shield-check"></i><span>Customer account</span></div>
+      <div class="profile-summary-row"><i class="bi bi-calendar3"></i><span>Member since {{ user.date_joined|date:'F Y' }}</span></div>
+      <a href="{% url 'orders' %}" class="profile-summary-cta">Track your orders <i class="bi bi-arrow-right"></i></a>
+    </aside>
+    <form method="post" class="profile-form paper">
+      {% csrf_token %}
+      <section class="profile-form-section">
+        <div class="profile-section-heading"><span class="profile-section-icon"><i class="bi bi-person-lines-fill"></i></span><div><h2>Personal details</h2><p>Your name and the best ways to reach you.</p></div></div>
+        <div class="profile-fields-grid">
+          {% include 'restaurant/profile_field.html' with field=form.first_name %}
+          {% include 'restaurant/profile_field.html' with field=form.last_name %}
+          {% include 'restaurant/profile_field.html' with field=form.email %}
+          {% include 'restaurant/profile_field.html' with field=form.phone %}
+          {% include 'restaurant/profile_field.html' with field=form.date_of_birth %}
+        </div>
+      </section>
+      <section class="profile-form-section profile-address-section">
+        <div class="profile-section-heading"><span class="profile-section-icon"><i class="bi bi-geo-alt"></i></span><div><h2>Delivery address</h2><p>Save an address to make future delivery checkout quicker.</p></div></div>
+        <div class="profile-fields-grid">
+          {% include 'restaurant/profile_field.html' with field=form.address_line_1 full=True %}
+          {% include 'restaurant/profile_field.html' with field=form.address_line_2 full=True %}
+          {% include 'restaurant/profile_field.html' with field=form.city %}
+          {% include 'restaurant/profile_field.html' with field=form.state %}
+          {% include 'restaurant/profile_field.html' with field=form.postal_code %}
+        </div>
+      </section>
+      <div class="profile-form-footer"><span><i class="bi bi-lock"></i> Your account details stay private.</span><button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i> Save changes</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

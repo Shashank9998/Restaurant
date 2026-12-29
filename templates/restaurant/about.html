@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}About us | Copper Courtyard{% endblock %}
+{% block content %}
+<section class="photo-banner about-banner">
+  <div class="container-xl photo-banner-content"><span class="eyebrow">About us</span><h1>At the heart of<br><em>good company.</em></h1><p>A celebration of Indian vegetarian flavours, shared moments and warm hospitality.</p><a href="{% url 'bookings' %}" class="btn btn-light btn-lg">Reserve a table <i class="bi bi-arrow-up-right ms-1"></i></a></div>
+</section>
+<section class="section container-xl">
+  <div class="about-story-layout">
+    <figure class="editorial-image about-story-image" data-animate><img src="{% static 'img/hospitality.png' %}" alt="Illustrative scene of warm restaurant hospitality" width="800" height="1000" loading="lazy"></figure>
+    <div class="about-story-copy" data-animate>
+      <span class="eyebrow">Our story</span><h2>Good food is a way of bringing people together.</h2>
+      <p class="lead">Copper Courtyard brings the richness of Indian vegetarian cuisine into a welcoming, contemporary dining experience.</p>
+      <p>From Gujarati favourites and hearty curries to freshly prepared snacks, desserts and drinks, the menu is designed for every mood and moment. Whether you settle in for a meal, stop by for takeaway or order for home, you can explore, choose and enjoy your favourites.</p>
+      <a href="{% url 'menu' %}" class="btn btn-primary">Discover our menu <i class="bi bi-arrow-up-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+<section class="section about-values-section"><div class="container-xl">
+  <div class="section-heading"><div><span class="eyebrow">What matters to us</span><h2>Simply, thoughtfully, deliciously.</h2></div></div>
+  <div class="value-grid">
+    <article class="value-card" data-animate><span class="experience-icon"><i class="bi bi-leaf"></i></span><h3>Vegetarian flavours</h3><p>Familiar Indian dishes, colourful ingredients and comforting regional favourites.</p></article>
+    <article class="value-card" data-animate><span class="experience-icon"><i class="bi bi-sun"></i></span><h3>Made for your moments</h3><p>Easy table reservations, takeaway pickup and convenient delivery when you need it.</p></article>
+    <article class="value-card" data-animate><span class="experience-icon"><i class="bi bi-heart"></i></span><h3>Warm hospitality</h3><p>A place to pause, share and enjoy a meal with the people who matter.</p></article>
+  </div>
+</div></section>
+{% include 'restaurant/environment.html' %}
+<section class="visit-band"><div class="container-xl visit-inner">
+  <div><span class="eyebrow">Come hungry, leave happy</span><h2>Your table is waiting.</h2><p>Choose your favourite dishes or reserve a table for your next visit.</p></div>
+  <div class="visit-actions"><a href="{% url 'bookings' %}" class="btn btn-light btn-lg">Book a table</a><a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">Contact us</a></div>
+</div></section>
+{% endblock %}

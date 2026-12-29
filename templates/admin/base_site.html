@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}{% load static %}
+{% block title %}{{ title }} | Copper Courtyard maintenance{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/scroll_top.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a id="page-top" href="{% url 'admin:index' %}">Copper Courtyard — Maintenance</a></div>{% endblock %}
+{% block footer %}{{ block.super }}{% include 'scroll_top.html' %}<script src="{% static 'js/scroll_top.js' %}" defer></script>{% endblock %}

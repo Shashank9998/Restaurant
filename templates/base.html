@@ -1,0 +1,82 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ec">
+  <title>{% block title %}Copper Courtyard | Modern Indian Dining{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/flatpickr.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/tom-select.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/modern.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+  <link rel="stylesheet" href="{% static 'css/scroll_top.css' %}">
+</head>
+<body class="customer-site" id="page-top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="topline"><div class="container-xl d-flex justify-content-between gap-3"><span>Pure vegetarian · Freshly prepared</span><span>Dine-in · Takeaway · Delivery</span></div></div>
+<header class="site-header">
+  <nav class="navbar navbar-expand-xl container-xl" aria-label="Main navigation">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">C<span>✦</span></span><span>Copper<span class="brand-small">COURTYARD</span></span></a>
+    <div class="mobile-header-actions d-xl-none">
+      {% if not user.operator %}<a class="icon-action cart-action" href="{% url 'cart' %}" aria-label="Shopping cart, {{ cart_count }} items"><i class="bi bi-bag"></i><span class="cart-number">{{ cart_count }}</span></a>{% endif %}
+      <button class="navbar-toggler menu-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="collapse navbar-collapse" id="navigation">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'menu' or request.resolver_match.url_name == 'detail' %} active{% endif %}" href="{% url 'menu' %}">Our menu</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'bookings' %} active{% endif %}" href="{% url 'bookings' %}">Reservations</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">About us</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        {% if user.is_authenticated %}
+          {% if user.operator %}
+            <a href="{% url 'panel' %}" class="btn btn-outline-dark">Operations panel</a><form method="post" action="{% url 'logout' %}" class="signout-form">{% csrf_token %}<button class="signout-button" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button></form>
+          {% else %}
+            <div class="dropdown account-menu">
+              <button class="account-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open account menu">
+                <span class="account-avatar"><i class="bi bi-person"></i></span><span class="account-label">My account</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end account-dropdown">
+                <li><span class="dropdown-header">Your account</span></li>
+                <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'orders' %}"><i class="bi bi-receipt me-2"></i>My orders</a></li>
+                <li><a class="dropdown-item" href="{% url 'bookings' %}"><i class="bi bi-calendar2-check me-2"></i>Reservations</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li class="account-dropdown-footer"><form method="post" action="{% url 'logout' %}" class="signout-form">{% csrf_token %}<button class="dropdown-item signout-menu-item" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></form></li>
+              </ul>
+            </div>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'login' %}" class="auth-nav-link"><i class="bi bi-person-circle" aria-hidden="true"></i><span>Sign in</span></a>
+          
+        {% endif %}
+        {% if not user.operator %}<a class="icon-action cart-action d-none d-xl-grid" href="{% url 'cart' %}" aria-label="Shopping cart, {{ cart_count }} items" title="Shopping cart"><i class="bi bi-bag"></i><span class="cart-number">{{ cart_count }}</span></a>{% endif %}
+      </div>
+    </div>
+  </nav>
+</header>
+{% if messages %}<div class="container-xl toast-area" aria-live="polite">{% for message in messages %}<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert"><i class="bi {% if message.tags == 'error' %}bi-exclamation-circle{% else %}bi-check2-circle{% endif %} me-2"></i>{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}</div>{% endif %}
+<main id="main-content">{% block content %}{% endblock %}</main>
+<footer>
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-5"><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">C<span>✦</span></span><span>Copper<span class="brand-small">COURTYARD</span></span></a><p class="mt-3">Indian comfort food, thoughtfully made. Gather around the table or enjoy your favourites at home.</p><a href="{% url 'contact' %}" class="footer-contact-link">Get in touch <i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="col-6 col-lg-3"><h4>Discover</h4><a href="{% url 'menu' %}">Our menu</a><a href="{% url 'bookings' %}">Book a table</a><a href="{% url 'about' %}">About us</a><a href="{% url 'contact' %}">Contact</a></div>
+      <div class="col-6 col-lg-4"><h4>Your visit</h4><a href="{% url 'orders' %}">Track your order</a><a href="{% url 'portal' %}">My account</a><span>Payments via UPI</span></div>
+    </div>
+    <hr><div class="footer-bottom"><small>© {% now "Y" %} Copper Courtyard</small><small>Made for the love of good food.</small></div>
+  </div>
+</footer>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/flatpickr.min.js' %}"></script>
+<script src="{% static 'vendor/tom-select.complete.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/modern.js' %}"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"></script><script defer src="{% static 'js/toast_messages.js' %}"></script>
+{% include 'scroll_top.html' %}<script src="{% static 'js/scroll_top.js' %}" defer></script>{% block scripts %}{% endblock %}</body></html>

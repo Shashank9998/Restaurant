@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Contact us | Copper Courtyard{% endblock %}
+{% block content %}
+<section class="photo-banner contact-banner">
+  <div class="container-xl photo-banner-content"><span class="eyebrow">Contact</span><h1>We're happy<br>to <em>hear from you.</em></h1><p>Questions, feedback or planning something special? Get in touch with the Copper Courtyard team.</p></div>
+</section>
+<section class="section container-xl">
+  <div class="contact-layout">
+    <div class="contact-info" data-animate>
+      <span class="eyebrow">Let's talk</span><h2>How can we help?</h2>
+      <p>Send us a message using the form. Your enquiry will appear in the restaurant's contact inbox.</p>
+      {% if contact_email or contact_phone or contact_address or contact_hours %}
+        <div class="contact-detail-list">
+          {% if contact_email %}<a href="mailto:{{ contact_email }}"><span class="experience-icon"><i class="bi bi-envelope"></i></span><span><strong>Email</strong><small>{{ contact_email }}</small></span></a>{% endif %}
+          {% if contact_phone %}<a href="tel:{{ contact_phone }}"><span class="experience-icon"><i class="bi bi-telephone"></i></span><span><strong>Phone</strong><small>{{ contact_phone }}</small></span></a>{% endif %}
+          {% if contact_address %}<div><span class="experience-icon"><i class="bi bi-geo-alt"></i></span><span><strong>Visit us</strong><small>{{ contact_address }}</small></span></div>{% endif %}
+          {% if contact_hours %}<div><span class="experience-icon"><i class="bi bi-clock"></i></span><span><strong>Opening hours</strong><small>{{ contact_hours }}</small></span></div>{% endif %}
+        </div>
+      {% endif %}
+      <div class="contact-links">
+        <a href="{% url 'bookings' %}"><span class="experience-icon"><i class="bi bi-calendar-check"></i></span><span><strong>Reserve a table</strong><small>Check dates, time slots and availability</small></span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="{% url 'orders' %}"><span class="experience-icon"><i class="bi bi-receipt"></i></span><span><strong>Help with an order</strong><small>View your orders and payment status</small></span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="{% url 'menu' %}"><span class="experience-icon"><i class="bi bi-journal-text"></i></span><span><strong>Explore the menu</strong><small>Find dishes, flavours and prices</small></span><i class="bi bi-arrow-up-right"></i></a>
+      </div>
+      <figure class="editorial-image contact-photo"><img src="{% static 'img/dining-room.png' %}" alt="Illustrative intimate dining setting" width="800" height="1000" loading="lazy"></figure>
+    </div>
+    <div class="paper contact-form-card" data-animate>
+      <span class="eyebrow">Send an enquiry</span><h2>Drop us a line.</h2><p>Complete the form below. Fields marked required must be completed.</p>
+      <form method="post" class="modern-contact-form" action="{% url 'contact' %}">
+        {% csrf_token %}
+        {% include 'restaurant/form_fields.html' %}
+        <button class="btn btn-primary btn-lg w-100" type="submit">Send message <i class="bi bi-send ms-2"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

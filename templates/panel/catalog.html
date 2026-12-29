@@ -1,0 +1,68 @@
+{% extends 'panel/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="panel-title panel-title-rich">
+ <div><span class="panel-kicker"><i class="bi bi-grid-1x2"></i> Restaurant workspace</span><h1>{{ title }}</h1><p>{{ description }}</p></div>
+ {% if user.manager and can_add %}<a class="btn btn-primary panel-add-btn" href="{% url 'catalog_add' kind %}"><i class="bi bi-plus-lg"></i> {% if kind == 'menu' %}Add dish{% else %}Add new{% endif %}</a>{% endif %}
+</div>
+<div class="catalog-stats" aria-label="Catalog summary">
+ <article class="catalog-stat"><span class="catalog-stat-icon"><i class="bi {% if kind == 'menu' %}bi-journal-text{% else %}bi-collection{% endif %}"></i></span><div><small>Total {% if kind == 'menu' %}dishes{% else %}records{% endif %}</small><strong data-stat="total">{{ stats.total }}</strong></div></article>
+ {% if state_field %}
+ <article class="catalog-stat"><span class="catalog-stat-icon stat-green"><i class="bi bi-check2-circle"></i></span><div><small>{% if kind == 'menu' %}Available{% else %}Active{% endif %}</small><strong data-stat="active">{{ stats.active }}</strong></div></article>
+ <article class="catalog-stat"><span class="catalog-stat-icon stat-orange"><i class="bi bi-pause-circle"></i></span><div><small>{% if kind == 'menu' %}Unavailable{% else %}Inactive{% endif %}</small><strong data-stat="inactive">{{ stats.inactive }}</strong></div></article>
+ {% endif %}
+ {% if kind == 'menu' %}<article class="catalog-stat"><span class="catalog-stat-icon stat-gold"><i class="bi bi-stars"></i></span><div><small>Featured dishes</small><strong data-stat="featured">{{ stats.featured }}</strong></div></article>{% endif %}
+</div>
+<section class="paper panel-data-card" data-catalog data-filter-active="{% if selected_state %}yes{% else %}no{% endif %}">
+ <div class="catalog-toolbar">
+  <div><h3>{% if kind == 'menu' %}Dish library{% else %}{{ title }} list{% endif %}</h3><p>{{ page.paginator.count }} matching record{{ page.paginator.count|pluralize }}</p></div>
+  <form method="get" class="catalog-filter">
+   <div class="search-box"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="q" class="form-control" value="{{ q }}" placeholder="Search {% if kind == 'menu' %}dishes{% else %}records{% endif %}…" aria-label="Search records"></div>
+   {% if kind == 'menu' %}<select name="category" class="form-select" aria-label="Category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>{% endif %}
+   {% if state_field %}<select name="state" class="form-select" aria-label="Availability filter"><option value="">All states</option><option value="active" {% if selected_state == 'active' %}selected{% endif %}>{% if kind == 'menu' %}Available{% else %}Active{% endif %}</option><option value="inactive" {% if selected_state == 'inactive' %}selected{% endif %}>{% if kind == 'menu' %}Unavailable{% else %}Inactive{% endif %}</option></select>{% endif %}
+   <button class="btn btn-outline-dark" type="submit"><i class="bi bi-funnel"></i> Filter</button>
+   {% if is_filtered %}<a href="{% url 'catalog' kind %}" class="btn btn-link clear-filter" aria-label="Clear filters"><i class="bi bi-x-circle"></i> Clear</a>{% endif %}
+  </form>
+ </div>
+ <div class="table-responsive catalog-table-wrap">
+  <table class="table align-middle catalog-table mobile-card-table" aria-label="{{ title }}">
+   <thead><tr>{% for h in headers %}<th scope="col">{{ h }}</th>{% endfor %}{% if user.manager %}<th scope="col">Actions</th>{% endif %}</tr></thead>
+   <tbody>
+   {% for row in rows %}<tr data-record>
+    {% for cell in row.cells %}
+    <td data-label="{{ cell.label }}" class="catalog-cell cell-{{ cell.type }}">
+     {% if cell.type == 'dish' %}
+      <div class="catalog-dish"><span class="food-photo catalog-dish-photo photo-{{ row.item.photo_index }}" {% if row.item.image %}style="background-image:url('{{ row.item.image.url }}');background-size:cover;background-position:center"{% endif %} role="img" aria-label="{{ row.item.name }}"></span><div><strong>{{ row.item.name }}</strong><small>{{ row.item.prep_minutes }} min preparation{% if row.item.spicy %} · Spicy{% endif %}</small></div></div>
+     {% elif cell.type == 'switch' %}
+      <form method="post" action="{% url 'catalog_remove' kind row.pk %}" class="catalog-switch-form" data-switch data-on-label="{% if kind == 'menu' %}Available{% else %}Active{% endif %}" data-off-label="{% if kind == 'menu' %}Unavailable{% else %}Inactive{% endif %}">
+       {% csrf_token %}<input type="hidden" name="enabled" value="{% if cell.value %}0{% else %}1{% endif %}">
+       <button class="catalog-switch{% if cell.value %} is-on{% endif %}" type="submit" role="switch" aria-checked="{{ cell.value|yesno:'true,false' }}" aria-label="{% if kind == 'menu' %}Availability{% else %}Active status{% endif %}: {{ row.item }}">
+        <span class="switch-track" aria-hidden="true"><span></span></span><span class="switch-label">{% if kind == 'menu' %}{{ cell.value|yesno:'Available,Unavailable' }}{% else %}{{ cell.value|yesno:'Active,Inactive' }}{% endif %}</span>
+       </button>
+      </form>
+     {% elif cell.type == 'featured' %}
+      {% if cell.value %}<span class="catalog-badge badge-featured"><i class="bi bi-star-fill"></i> Featured</span>{% else %}<span class="catalog-badge badge-neutral">Standard</span>{% endif %}
+     {% elif cell.type == 'boolean' %}
+      <span class="catalog-badge {% if cell.value %}badge-positive{% else %}badge-neutral{% endif %}"><i class="bi {% if cell.value %}bi-check-circle{% else %}bi-pause-circle{% endif %}"></i>{{ cell.value|yesno:'Active,Inactive' }}</span>
+     {% elif cell.type == 'category' %}<span class="catalog-badge badge-neutral">{{ cell.value }}</span>
+     {% elif cell.type == 'money' %}<strong class="catalog-money">₹{{ cell.value|floatformat:2 }}</strong>
+     {% elif cell.type == 'stock' %}<strong>{{ cell.value }}</strong>{% if cell.low %}<span class="catalog-badge badge-warning ms-1">Low stock</span>{% endif %}
+     {% elif cell.type == 'status' %}<span class="status status-{{ cell.status }}">{{ cell.value }}</span>
+     {% else %}{{ cell.value }}{% endif %}
+    </td>{% endfor %}
+    {% if user.manager %}<td data-label="Actions" class="catalog-actions"><a class="btn panel-edit-btn" href="{% url 'catalog_edit' kind row.pk %}" aria-label="Edit {{ row.item }}"><i class="bi bi-pencil-square"></i><span>Edit</span></a></td>{% endif %}
+   </tr>
+   {% empty %}<tr class="empty-table-row"><td colspan="{{ colspan }}"><div class="panel-empty"><i class="bi bi-search"></i><h4>No matching records</h4><p>{% if is_filtered %}Try a different search or clear the filters.{% else %}Add records to get started.{% endif %}</p>{% if is_filtered %}<a class="btn btn-outline-dark btn-sm" href="{% url 'catalog' kind %}">Clear filters</a>{% endif %}</div></td></tr>{% endfor %}
+   </tbody>
+  </table>
+ </div>
+ <div class="catalog-pagination">
+  <span>{% if page.paginator.count %}Showing {{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }}{% else %}0 records{% endif %}</span>
+  {% if page.paginator.num_pages > 1 %}<nav aria-label="Catalog pagination" class="page-controls">
+   {% if page.has_previous %}<a href="?{{ query_prefix }}page={{ page.previous_page_number }}" aria-label="Previous page"><i class="bi bi-chevron-left"></i></a>{% endif %}
+   {% for p in pages %}{% if p.ellipsis %}<span>…</span>{% elif p.number == page.number %}<span class="active" aria-current="page">{{ p.number }}</span>{% else %}<a href="{{ p.url }}">{{ p.number }}</a>{% endif %}{% endfor %}
+   {% if page.has_next %}<a href="?{{ query_prefix }}page={{ page.next_page_number }}" aria-label="Next page"><i class="bi bi-chevron-right"></i></a>{% endif %}
+  </nav>{% endif %}
+ </div>
+</section>
+{% endblock %}

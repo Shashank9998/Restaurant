@@ -1,0 +1,53 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#163b2d"><title>{% block title %}Operations{% endblock %} | Copper Courtyard</title>
+<link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}"><link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}"><link rel="stylesheet" href="{% static 'vendor/flatpickr.min.css' %}"><link rel="stylesheet" href="{% static 'vendor/tom-select.default.min.css' %}"><link rel="stylesheet" href="{% static 'css/main.css' %}"><link rel="stylesheet" href="{% static 'css/panel.css' %}"><link rel="stylesheet" href="{% static 'css/modern.css' %}"><link rel="stylesheet" href="{% static 'css/panel_pro.css' %}"><link rel="stylesheet" href="{% static 'css/profile.css' %}"><link rel="stylesheet" href="{% static 'css/scroll_top.css' %}"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+</head><body class="panel-body" id="page-top">
+<a class="skip-link" href="#panel-content">Skip to content</a>
+<button class="panel-scrim" type="button" aria-label="Close navigation" hidden></button>
+<aside id="sidebar" class="sidebar panel-sidebar" aria-label="Operations navigation">
+  <a class="brand footer-brand" href="{% url 'panel' %}"><span class="brand-mark">C<span>✦</span></span><span>Copper<span class="brand-small">COURTYARD</span></span></a>
+  <div class="sidebar-role"><span class="role-dot"></span><span>{% if user.manager %}Admin workspace{% else %}Staff workspace{% endif %}</span></div>
+  <nav class="sidebar-links" aria-label="Operations">
+   <div class="nav-section">Workspace</div>
+   <a href="{% url 'panel' %}"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+   <a href="{% url 'panel_orders' %}"><i class="bi bi-receipt"></i><span>{% if user.is_rider %}Assigned orders{% else %}Orders &amp; kitchen{% endif %}</span></a>
+   {% if not user.is_rider %}<a href="{% url 'panel_bookings' %}"><i class="bi bi-calendar-check"></i><span>Tables &amp; bookings</span></a>{% endif %}
+   <a href="{% url 'panel_delivery' %}"><i class="bi bi-truck"></i><span>Delivery</span></a>
+   {% if not user.is_rider %}<a href="{% url 'panel_feedback' %}"><i class="bi bi-chat-square-heart"></i><span>Reviews</span></a>
+   <a href="{% url 'catalog' 'ingredients' %}"><i class="bi bi-box-seam"></i><span>Ingredients</span></a>
+   <a href="{% url 'catalog' 'recipes' %}"><i class="bi bi-card-list"></i><span>Recipes</span></a>{% endif %}
+   <a href="{% url 'panel_attendance' %}"><i class="bi bi-clock"></i><span>Attendance</span></a>
+   <div class="nav-section">Account</div>
+   <a href="{% url 'panel_profile' %}"><i class="bi bi-person-circle"></i><span>My profile</span></a>
+   {% if user.manager %}
+   <div class="nav-section">Management</div>
+   <a href="{% url 'panel_contacts' %}"><i class="bi bi-envelope"></i><span>Contact inbox</span></a>
+   <a href="{% url 'panel_payments' %}"><i class="bi bi-wallet2"></i><span>Payments &amp; refunds</span></a>
+   <a href="{% url 'catalog' 'menu' %}"><i class="bi bi-journal-text"></i><span>Menu items</span></a>
+   <a href="{% url 'catalog' 'categories' %}"><i class="bi bi-tags"></i><span>Categories</span></a>
+   <a href="{% url 'panel_people' %}"><i class="bi bi-people"></i><span>Staff &amp; customers</span></a>
+   <a href="{% url 'catalog' 'staff-profiles' %}"><i class="bi bi-person-badge"></i><span>Staff profiles</span></a>
+   <a href="{% url 'catalog' 'offers' %}"><i class="bi bi-percent"></i><span>Offers</span></a>
+   <a href="{% url 'catalog' 'combo-items' %}"><i class="bi bi-gift"></i><span>Combo rules</span></a>
+   <a href="{% url 'catalog' 'tables' %}"><i class="bi bi-grid"></i><span>Restaurant tables</span></a>
+   <a href="{% url 'reports' %}"><i class="bi bi-bar-chart"></i><span>Reports &amp; exports</span></a>
+   <a href="{% url 'catalog' 'settings' %}"><i class="bi bi-gear"></i><span>Settings</span></a>
+   {% endif %}
+  </nav>
+  <div class="sidebar-foot"><a href="{% url 'home' %}"><i class="bi bi-box-arrow-up-right"></i> View storefront</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline-light w-100"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></form></div>
+</aside>
+<div class="panel-main">
+ <header class="panel-header panel-topbar">
+  <button type="button" class="panel-menu-button mobile-menu" id="side-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <div class="panel-header-heading"><strong>{% if user.manager %}Admin control centre{% else %}Staff workspace{% endif %}</strong><div class="muted small"><i class="bi bi-calendar3 me-1"></i>{% now "l, d F Y" %}</div></div>
+  <div class="panel-header-actions"><a href="{% url 'home' %}" class="panel-store-link" aria-label="View storefront"><i class="bi bi-shop"></i><span>Storefront</span></a><a href="{% url 'panel_profile' %}" class="user-chip" aria-label="Open my profile"><span class="avatar">{{ user.first_name|default:user.username|slice:':1'|upper }}</span><div><strong>{{ user.first_name|default:user.username }}</strong><small>{% if user.manager %}Administrator{% else %}Staff{% endif %}</small></div></a></div>
+ </header>
+ <main class="panel-content" id="panel-content">
+ {% for message in messages %}<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert"><i class="bi {% if message.tags == 'error' %}bi-exclamation-circle{% else %}bi-check-circle{% endif %} me-2"></i>{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button></div>{% endfor %}
+ {% block content %}{% endblock %}
+ </main>
+</div>
+<div class="panel-toast-region" aria-live="polite" aria-atomic="true"></div>
+{% include 'scroll_top.html' %}
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script><script src="{% static 'vendor/flatpickr.min.js' %}"></script><script src="{% static 'vendor/tom-select.complete.min.js' %}"></script><script src="{% static 'js/main.js' %}"></script><script src="{% static 'js/modern.js' %}"></script><script src="{% static 'js/scroll_top.js' %}" defer></script><script src="{% static 'js/panel_pro.js' %}" defer></script><script defer src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"></script><script defer src="{% static 'js/toast_messages.js' %}"></script>
+</body></html>

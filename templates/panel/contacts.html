@@ -1,0 +1,17 @@
+{% extends 'panel/base.html' %}
+{% block title %}Contact inbox{% endblock %}
+{% block content %}
+<div class="panel-title"><div><h1>Contact inbox</h1><p>Messages submitted through the public Contact page.</p></div><span class="status status-pending">{{ unread_count }} unread</span></div>
+{% for enquiry in enquiries %}
+  <article class="paper mb-3 contact-inbox-entry">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div><h3 class="mb-1">{{ enquiry.get_subject_display }}</h3><span class="muted">{{ enquiry.full_name }} · {{ enquiry.created_at|date:"d M Y, g:i a" }}</span></div>
+      <span class="status {% if enquiry.is_read %}status-completed{% else %}status-pending{% endif %}">{% if enquiry.is_read %}Read{% else %}New{% endif %}</span>
+    </div>
+    <p class="mt-3 mb-1"><i class="bi bi-envelope me-2"></i>{{ enquiry.email }}</p>
+    {% if enquiry.phone %}<p class="mb-1"><i class="bi bi-telephone me-2"></i>{{ enquiry.phone }}</p>{% endif %}
+    <p class="contact-message-text mt-3">{{ enquiry.message|linebreaksbr }}</p>
+    {% if not enquiry.is_read %}<form method="post" action="{% url 'mark_contact_read' enquiry.pk %}">{% csrf_token %}<button class="btn btn-outline-dark btn-sm"><i class="bi bi-check2 me-1"></i>Mark as read</button></form>{% endif %}
+  </article>
+{% empty %}<div class="paper text-center py-5"><i class="bi bi-envelope fs-2 text-success"></i><h3 class="mt-3">No enquiries yet</h3><p class="mb-0 muted">Messages from the public contact form will appear here.</p></div>{% endfor %}
+{% endblock %}

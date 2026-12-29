@@ -1,0 +1,294 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Admin Level-1 DFD" id="0">
+    <mxGraphModel dx="2269" dy="2321" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="admin" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;fontSize=25;" value="Admin" vertex="1">
+          <mxGeometry height="68" width="160" x="130" y="-40" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Login&lt;br&gt;&lt;br&gt;1.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Accounts" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="req1" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.295;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" target="p1" value="Login">
+          <mxGeometry relative="1" x="0.4734" y="16" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="177.2" y="125.8" />
+            </Array>
+            <mxPoint x="48.2" y="30" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res1" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.353;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Authentication Result">
+          <mxGeometry relative="1" x="-0.4871" y="-12" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="839" y="162.2" />
+              <mxPoint x="186.5" y="163" />
+            </Array>
+            <mxPoint x="842.5046419999999" y="162.19814300000007" as="sourcePoint" />
+            <mxPoint x="54.7" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup1" edge="1" parent="1" source="p1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s1" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored1" edge="1" parent="1" source="s1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p1" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Manage Menu &amp;&lt;br&gt;Categories&lt;br&gt;&lt;br&gt;2.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Manage Menu &amp;amp; Categories" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="req2" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.404;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" target="p2" value="Manage Menu &amp; Categories">
+          <mxGeometry relative="1" x="0.5366" y="19" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="194.6" y="248.8" />
+            </Array>
+            <mxPoint x="59.9" y="30" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res2" edge="1" parent="1" source="p2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.452;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Menu Update Status">
+          <mxGeometry relative="1" x="-0.552" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="285.2" />
+              <mxPoint x="202.3" y="286" />
+            </Array>
+            <mxPoint x="65.34" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup2" edge="1" parent="1" source="p2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s2" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored2" edge="1" parent="1" source="s2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p2" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Manage Orders&lt;br&gt;&amp; Bookings&lt;br&gt;&lt;br&gt;3.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Manage&amp;nbsp;Orders / Bookings" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="req3" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p3" value="Manage Orders &amp; Bookings">
+          <mxGeometry relative="1" x="0.5441" y="12" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="210" y="371.8" />
+            </Array>
+            <mxPoint x="71.5" y="30" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res3" edge="1" parent="1" source="p3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.559;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Order &amp; Booking Status">
+          <mxGeometry relative="1" x="-0.5993" y="-18" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="408.2" />
+              <mxPoint x="219.4" y="409" />
+            </Array>
+            <mxPoint x="76.99" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup3" edge="1" parent="1" source="p3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s3" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored3" edge="1" parent="1" source="s3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p3" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Manage Staff&lt;br&gt;&amp; Customers&lt;br&gt;&lt;br&gt;4.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Manage Staff &amp;amp; Customers" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="req4" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.605;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" target="p4" value="Manage Staff &amp; Customers">
+          <mxGeometry relative="1" x="0.6278" y="15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="226.8" y="494.8" />
+            </Array>
+            <mxPoint x="83.2" y="40" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res4" edge="1" parent="1" source="p4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.646;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Staff &amp; Customer Details">
+          <mxGeometry relative="1" x="-0.6386" y="-11" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="531.2" />
+              <mxPoint x="233.4" y="532" />
+            </Array>
+            <mxPoint x="88.63" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup4" edge="1" parent="1" source="p4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s4" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored4" edge="1" parent="1" source="s4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p4" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Manage Offers&lt;br&gt;&amp; Settings&lt;br&gt;&lt;br&gt;5.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="587" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Manage&amp;nbsp;Offers &amp;amp; Settings" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="req5" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.686;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;" target="p5" value="Manage Offers &amp; Settings">
+          <mxGeometry relative="1" x="0.6627" y="18" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="240" y="617.8" />
+            </Array>
+            <mxPoint x="240" y="30" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res5" edge="1" parent="1" source="p5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.727;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Offer &amp; Settings Status">
+          <mxGeometry relative="1" x="-0.6712" y="-14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="654.2" />
+              <mxPoint x="246.3" y="655" />
+            </Array>
+            <mxPoint x="100.27" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup5" edge="1" parent="1" source="p5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s5" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored5" edge="1" parent="1" source="s5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p5" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p6" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Manage&lt;br&gt;Feedback &amp;&lt;br&gt;Reviews&lt;br&gt;&lt;br&gt;6.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Manage Feedback &amp;amp; Reviews" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="req6" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.78;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;" target="p6" value="Manage Feedback &amp; Reviews">
+          <mxGeometry relative="1" x="0.6925" y="11" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="254.8" y="740.8" />
+            </Array>
+            <mxPoint x="106.4" y="40" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res6" edge="1" parent="1" source="p6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.82;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Feedback &amp; Review Details">
+          <mxGeometry relative="1" x="-0.6964" y="-17" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="777.2" />
+              <mxPoint x="261.2" y="778" />
+            </Array>
+            <mxPoint x="111.92" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup6" edge="1" parent="1" source="p6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s6" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored6" edge="1" parent="1" source="s6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p6" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Generate&lt;br&gt;Reports&lt;br&gt;&lt;br&gt;7.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="833" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Generate Reports" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="841" as="geometry" />
+        </mxCell>
+        <mxCell id="req7" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.864;exitY=1.008;exitDx=0;exitDy=0;exitPerimeter=0;" target="p7" value="Request Reports">
+          <mxGeometry relative="1" x="0.702" y="14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="268.2" y="863.8" />
+            </Array>
+            <mxPoint x="118.1" y="40" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res7" edge="1" parent="1" source="p7" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=0.91;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin" value="Reports &amp; Analytics">
+          <mxGeometry relative="1" x="-0.7054" y="-10" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="900.2" />
+              <mxPoint x="275.6" y="901" />
+            </Array>
+            <mxPoint x="270" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup7" edge="1" parent="1" source="p7" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s7" value="Query criteria">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored7" edge="1" parent="1" source="s7" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p7" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;ellipse;fontSize=12;align=center;verticalAlign=middle;" value="Logout&lt;br&gt;&lt;br&gt;8.0" vertex="1">
+          <mxGeometry height="98" width="98" x="838" y="956" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;shape=partialRectangle;left=0;right=0;top=1;bottom=1;fontSize=15;" value="Logout" vertex="1">
+          <mxGeometry height="82" width="280" x="1308" y="964" as="geometry" />
+        </mxCell>
+        <mxCell id="req8" edge="1" parent="1" source="admin" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.035;entryY=0.31;dashed=0;strokeWidth=1;exitX=0.956;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" target="p8" value="Logout">
+          <mxGeometry relative="1" x="0.7226" y="17" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="283" y="986.8" />
+            </Array>
+            <mxPoint x="280" y="30" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res8" edge="1" parent="1" source="p8" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.035;exitY=0.69;dashed=0;strokeWidth=1;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="admin" value="Logout Confirmation">
+          <mxGeometry relative="1" x="-0.7273" y="-13" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="838" y="1023.2" />
+              <mxPoint x="290" y="1024" />
+            </Array>
+            <mxPoint x="290" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lookup8" edge="1" parent="1" source="p8" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.965;exitY=0.31;entryX=0;entryY=0.268;dashed=0;strokeWidth=1;" target="s8" value="Lookup / update data">
+          <mxGeometry relative="1" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stored8" edge="1" parent="1" source="s8" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.732;entryX=0.965;entryY=0.69;dashed=0;strokeWidth=1;" target="p8" value="Stored data / result">
+          <mxGeometry relative="1" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

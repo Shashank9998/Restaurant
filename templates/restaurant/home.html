@@ -1,0 +1,74 @@
+{% extends 'base.html' %}{% load static %}
+{% block content %}
+<section class="hero modern-hero">
+  <div class="container-xl hero-content"><div class="hero-copy">
+    <span class="eyebrow"><span class="line"></span> A taste of India</span>
+    <h1>Good food.<br>Great <em>moments.</em></h1>
+    <p>Explore vibrant Indian vegetarian flavours, crafted with care and served wherever life takes you.</p>
+    <div class="d-flex flex-wrap gap-3"><a href="{% url 'menu' %}" class="btn btn-primary btn-lg">Explore the menu <i class="bi bi-arrow-up-right ms-1"></i></a><a href="{% url 'bookings' %}" class="btn btn-light btn-lg">Reserve a table</a></div>
+    <div class="hero-note"><span class="veg-mark"></span> 100% vegetarian <span class="dot"></span> Made to order</div>
+  </div></div>
+  <div class="hero-photo-caption"><span class="line"></span> Copper Courtyard · Indian dining</div>
+</section>
+<div class="container-xl">
+  <div class="service-strip">
+    <a href="{% url 'bookings' %}"><span class="service-icon"><i class="bi bi-calendar-heart"></i></span><span><strong>Dine with us</strong><small>Reserve your table</small></span><i class="arrow bi bi-arrow-up-right"></i></a>
+    <a href="{% url 'menu' %}"><span class="service-icon"><i class="bi bi-bag-check"></i></span><span><strong>Takeaway</strong><small>Pick up at your convenience</small></span><i class="arrow bi bi-arrow-up-right"></i></a>
+    <a href="{% url 'menu' %}"><span class="service-icon"><i class="bi bi-bicycle"></i></span><span><strong>At your door</strong><small>Order for home delivery</small></span><i class="arrow bi bi-arrow-up-right"></i></a>
+  </div>
+</div>
+<section class="container-xl section signature-section">
+  <div class="signature-layout">
+    <div class="signature-content" data-animate>
+      <span class="eyebrow">A taste to remember</span>
+      <h2>Good food.<br>Worth coming back for.</h2>
+      <p class="signature-intro">From the comforting richness of paneer to regional favourites, discover dishes made for sharing.</p>
+      <ul class="signature-list">
+        {% for item in featured %}
+          <li><a href="{% url 'detail' item.pk %}" class="signature-row">
+            <span class="food-photo signature-photo photo-{{ item.photo_index }}" role="img" aria-label="{{ item.name }}" {% if item.image %}style="background-image:url('{{ item.image.url }}');background-size:cover;background-position:center"{% endif %}></span>
+            <span class="signature-description"><strong>{{ item.name }}</strong><small>{{ item.description|truncatechars:90 }}</small></span>
+            <span class="signature-price">₹{{ item.price|floatformat:2 }}<i class="bi bi-arrow-up-right"></i></span>
+          </a></li>
+        {% empty %}<li class="muted">Our kitchen is preparing its next seasonal menu. Explore our available dishes.</li>{% endfor %}
+      </ul>
+      <div class="category-pills signature-categories">
+        {% for c in categories %}<a href="{% url 'menu' %}?category={{ c.pk }}">{{ c.name }}</a>{% endfor %}
+      </div>
+      <a href="{% url 'menu' %}" class="btn btn-outline-dark">View the full menu <i class="bi bi-arrow-up-right ms-1"></i></a>
+    </div>
+    <figure class="signature-image editorial-image" data-animate>
+      <img src="{% static 'img/hospitality.png' %}" alt="Illustration of a friendly restaurant server welcoming guests" width="800" height="1000" loading="lazy">
+      <figcaption><span>More than a meal.</span><small>Warm service, thoughtful hospitality.</small></figcaption>
+    </figure>
+  </div>
+</section>
+{% include 'restaurant/environment.html' %}
+<section class="section container-xl home-about-section">
+  <div class="home-about-layout">
+    <div class="home-about-photo food-photo photo-5" role="img" aria-label="Gujarati vegetarian thali" data-animate></div>
+    <div class="home-about-copy" data-animate>
+      <span class="eyebrow">About Copper Courtyard</span>
+      <h2>Made with heart.<br>Shared with joy.</h2>
+      <p>We bring familiar Indian flavours, colourful vegetarian ingredients and generous hospitality together. Every meal is an opportunity to pause, connect and enjoy something delicious.</p>
+      <a href="{% url 'about' %}" class="btn btn-primary">Our story <i class="bi bi-arrow-up-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+{% for offer in offers %}<section class="container-xl pb-4"><div class="offer-band" data-animate><div><span class="eyebrow">Special offer</span><h3>{{ offer.name }}</h3><p>Use code <strong>{{ offer.coupon_code }}</strong> on orders above ₹{{ offer.min_order_amount }}.</p></div><a class="btn btn-light" href="{% url 'menu' %}">Order now <i class="bi bi-arrow-right ms-1"></i></a></div></section>{% endfor %}
+<section class="section container-xl experience-section">
+  <div class="section-heading"><div><span class="eyebrow">Every occasion</span><h2>Make room for a good time.</h2></div></div>
+  <div class="experience-grid">
+    <a class="experience-card experience-dine" href="{% url 'bookings' %}"><span class="experience-icon"><i class="bi bi-calendar2-heart"></i></span><h3>Tables worth sharing</h3><p>Plan a relaxed lunch, a family dinner or a celebration.</p><span class="experience-link">Find your table <i class="bi bi-arrow-up-right"></i></span></a>
+    <a class="experience-card experience-takeaway" href="{% url 'menu' %}"><span class="experience-icon"><i class="bi bi-bag-heart"></i></span><h3>Your favourites, to go</h3><p>Freshly prepared comfort food, packed with care for a meal at home.</p><span class="experience-link">Explore takeaway <i class="bi bi-arrow-up-right"></i></span></a>
+    <a class="experience-card experience-host" href="{% url 'contact' %}"><span class="experience-icon"><i class="bi bi-chat-heart"></i></span><h3>We're here to help</h3><p>Ask about your visit, a larger gathering or your next celebration.</p><span class="experience-link">Contact our team <i class="bi bi-arrow-up-right"></i></span></a>
+  </div>
+</section>
+{% if reviews %}<section class="section container-xl"><div class="section-heading"><h2>From our guests</h2></div><div class="row g-3">{% for x in reviews %}<div class="col-md-4"><div class="paper"><strong>{{ x.rating }}/5 ★</strong><p>{{ x.review_text }}</p><small>{{ x.customer.first_name }}</small></div></div>{% endfor %}</div></section>{% endif %}
+<section class="visit-band home-contact-section">
+  <div class="container-xl visit-inner" data-animate>
+    <div><span class="eyebrow">Contact us</span><h2>Let's make your next visit special.</h2><p>Have a question about the menu, booking or your order? Send our team an enquiry.</p></div>
+    <div class="visit-actions"><a href="{% url 'contact' %}" class="btn btn-light btn-lg"><i class="bi bi-envelope me-2"></i>Get in touch</a><a href="{% url 'bookings' %}" class="btn btn-outline-light btn-lg"><i class="bi bi-calendar-check me-2"></i>Reserve a table</a></div>
+  </div>
+</section>
+{% endblock %}

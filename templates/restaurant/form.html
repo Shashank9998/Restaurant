@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="page-banner"><div class="container-xl"><h1>{{ title }}</h1></div></div><section class="container-xl section"><form method="post" class="paper narrow">{% csrf_token %}{% include 'restaurant/form_fields.html' %}<button class="btn btn-primary">{{ button }}</button></form></section>{% endblock %}

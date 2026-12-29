@@ -1,0 +1,202 @@
+﻿/* Storefront header actions */
+.site-header .nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: nowrap;
+  margin-left: auto;
+}
+.site-header .auth-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header .auth-nav-link:hover { background: #f2f1eb; color: var(--green); }
+.site-header .register-nav-link {
+  min-height: 44px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.site-header .account-menu { position: relative; }
+.site-header .account-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 12px 0 0 !important;
+  border: 0 !important;
+  border-radius: 24px;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+  box-shadow: none !important;
+}
+.site-header .account-trigger:focus-visible { outline: 3px solid #d9a47d; outline-offset: 3px; }
+.site-header .account-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid #dedfd7;
+  border-radius: 50%;
+  background: #fffefa;
+  color: var(--green);
+  font-size: 19px;
+}
+.site-header .account-trigger:hover .account-avatar,
+.site-header .account-trigger[aria-expanded="true"] .account-avatar { border-color: #b8c9bd; background: #f3f6f1; }
+.site-header .account-trigger::after { margin-left: 0; color: #748078; }
+.site-header .account-dropdown {
+  min-width: 225px;
+  margin-top: 10px !important;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fffefa;
+  box-shadow: 0 16px 42px rgba(25,43,36,.14);
+}
+.site-header .account-dropdown .dropdown-header { padding: 9px 11px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.site-header .account-dropdown .dropdown-item { padding: 10px 11px; border-radius: 9px; color: var(--ink); font-size: 14px; font-weight: 650; }
+.site-header .account-dropdown .dropdown-item:hover { background: #f1f4ed; color: var(--green); }
+.site-header .signout-form { margin: 0; }
+.site-header .signout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #dedfd7;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.site-header .signout-button:hover { border-color: #c8a18a; background: #fbf4ef; color: #9a4c2b; }
+.site-header .signout-button:focus-visible { outline: 3px solid #d9a47d; outline-offset: 3px; }
+.site-header .nav-actions > .btn { min-height: 46px; display: inline-flex; align-items: center; white-space: nowrap; }
+@media (max-width: 1199.98px) {
+  .site-header .nav-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; padding: 14px 4px 4px; }
+  .site-header .account-trigger { padding-right: 10px !important; }
+}
+@media (max-width: 575.98px) {
+  .site-header .nav-actions { gap: 8px; }
+  .site-header .account-trigger { gap: 7px; font-size: 13px; }
+  .site-header .account-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+  .site-header .register-nav-link { min-height: 42px; padding-inline: 13px; font-size: 13px; }
+  .site-header .signout-button { min-height: 40px; padding-inline: 11px; }
+}
+/* Mobile navigation: keep the account panel inside the scrollable menu */
+@media (max-width: 1199.98px) {
+  .site-header .navbar-collapse.show { overflow-x: hidden; }
+  .site-header .nav-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: stretch;
+    gap: 10px 14px;
+    padding: 14px 4px 10px;
+  }
+  .site-header .account-menu { min-width: 0; }
+  .site-header .account-trigger { max-width: 100%; }
+  .site-header .account-dropdown {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100%;
+    min-width: 0;
+    margin: 8px 0 0 !important;
+    box-shadow: 0 8px 22px rgba(25,43,36,.09);
+  }
+  .site-header .signout-form { justify-self: end; }
+  .site-header .nav-actions > .btn { justify-self: start; }
+}
+@media (max-width: 575.98px) {
+  .site-header .navbar-collapse.show { max-height: calc(100dvh - 72px); }
+  .site-header .nav-actions { gap: 9px 10px; }
+  .site-header .account-dropdown .dropdown-item { min-height: 42px; display: flex; align-items: center; }
+}
+/* Keep sign out with the rest of the account actions on every viewport */
+.site-header .account-dropdown .dropdown-divider { margin: 7px 4px; border-color: var(--line); }
+.site-header .account-dropdown .signout-form { display: block; margin: 0; }
+.site-header .account-dropdown .signout-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: #8b4a33;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.site-header .account-dropdown .signout-menu-item:hover { background: #fbf1eb; color: #8b3f24; }
+/* The open mobile menu must sit above the floating back-to-top control. */
+@media (max-width: 1199.98px) {
+  .site-header { z-index: 1060; }
+  .site-header .account-dropdown { padding: 6px; }
+  .site-header .account-dropdown .dropdown-header { padding: 6px 9px; }
+  .site-header .account-dropdown .dropdown-item {
+    min-height: 38px;
+    padding: 7px 9px;
+    line-height: 1.3;
+  }
+  .site-header .account-dropdown .dropdown-divider { margin: 5px 3px; }
+}
+/* Sign out is a distinct, easy-to-find action at the foot of the menu. */
+.site-header .account-dropdown .account-dropdown-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 7px 4px 2px;
+}
+.site-header .account-dropdown .account-dropdown-footer .signout-form { width: auto; }
+.site-header .account-dropdown .signout-menu-item {
+  width: auto;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 13px;
+  border: 1px solid #e5d9d0;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #9a4c2b;
+  text-align: center;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.site-header .account-dropdown .signout-menu-item:hover {
+  border-color: #d9b49e;
+  background: #fbf1eb;
+  color: #8b3f24;
+}
+.site-header .account-dropdown .signout-menu-item:focus-visible {
+  outline: 3px solid #d9a47d;
+  outline-offset: 2px;
+}
+.site-header .auth-nav-link { gap: 8px; }
+.site-header .auth-nav-link i { font-size: 18px; line-height: 1; }

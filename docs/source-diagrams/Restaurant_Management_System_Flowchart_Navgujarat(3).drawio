@@ -1,0 +1,390 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" compressed="false">
+  <diagram id="restaurant-complete-flow" name="Restaurant Management System">
+    <mxGraphModel dx="2950" dy="1458" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="3120" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=27;rounded=1;absoluteArcSize=1;arcSize=60;" value="&lt;b&gt;Start&lt;/b&gt;" vertex="1">
+          <mxGeometry height="68" width="280" x="1450" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="open" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=27;rounded=1;arcSize=12;" value="&lt;b&gt;Open Restaurant&lt;br&gt;Management System&lt;/b&gt;" vertex="1">
+          <mxGeometry height="93" width="660" x="1260" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=27;rounded=1;arcSize=12;" value="&lt;b&gt;Login / Register&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:23px&quot;&gt;(New Customer / Staff / Admin)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="660" x="1260" y="421" as="geometry" />
+        </mxCell>
+        <mxCell id="role" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=28;shape=rhombus;perimeter=rhombusPerimeter;rounded=0;spacing=0;" value="&lt;b&gt;Select&lt;br&gt;User Role&lt;/b&gt;" vertex="1">
+          <mxGeometry height="152" width="400" x="1390" y="557" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_open" edge="1" parent="1" source="start" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="open" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_open_login" edge="1" parent="1" source="open" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_login_role" edge="1" parent="1" source="login" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="role" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_role" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=26;rounded=1;absoluteArcSize=1;arcSize=60;" value="&lt;b&gt;Customer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="66" width="270" x="1010" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_role" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=26;rounded=1;absoluteArcSize=1;arcSize=60;" value="&lt;b&gt;Staff&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="270" x="1455" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_role" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=26;rounded=1;absoluteArcSize=1;arcSize=60;" value="&lt;b&gt;Admin&lt;/b&gt;" vertex="1">
+          <mxGeometry height="66" width="220" x="1957" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_customer" edge="1" parent="1" source="role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=none;endFill=1;startArrow=none;endSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=1;" target="customer_role" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_admin" edge="1" parent="1" source="role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=none;endFill=1;startArrow=none;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_role" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_staff_role" edge="1" parent="1" source="role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_role" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_header" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=28;rounded=1;arcSize=12;" value="&lt;b&gt;Customer Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:23px&quot;&gt;(Customer Portal)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="97" width="552" x="374" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_step_1" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Browse Menu&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(View by Category, Search, Filter)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="892" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_header_customer_step_1" edge="1" parent="1" source="customer_header" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="customer_step_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_step_2" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;View Food Details&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Photos, Price, Ingredients)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="997" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_step_1_customer_step_2" edge="1" parent="1" source="customer_step_1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="customer_step_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_step_3" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Add to Cart&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Manage Quantity)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="1102" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_step_2_customer_step_3" edge="1" parent="1" source="customer_step_2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="customer_step_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_header" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=28;rounded=1;arcSize=12;" value="&lt;b&gt;Staff Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:23px&quot;&gt;(Operations Portal)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="97" width="552" x="1314" y="839" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_1" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;View Incoming Orders&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(New / In Progress)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="953" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_header_staff_step_1" edge="1" parent="1" source="staff_header" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_2" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Order Status&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Accept → Prepare → Ready)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="1071" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_step_1_staff_step_2" edge="1" parent="1" source="staff_step_1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_3" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Kitchen Management&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Food Preparation, Ingredients)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="1189" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_step_2_staff_step_3" edge="1" parent="1" source="staff_step_2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_4" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Table Management&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Assign / Vacate / Clean)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="1307" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_step_3_staff_step_4" edge="1" parent="1" source="staff_step_3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_5" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Delivery Management&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Assign Rider / Update Status)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="1425" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_step_4_staff_step_5" edge="1" parent="1" source="staff_step_4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staff_step_6" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;View Customer Feedback&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Read &amp;amp; Respond)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="98" width="552" x="1314" y="1543" as="geometry" />
+        </mxCell>
+        <mxCell id="e_staff_step_5_staff_step_6" edge="1" parent="1" source="staff_step_5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="staff_step_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_header" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=28;rounded=1;arcSize=12;" value="&lt;b&gt;Admin Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:23px&quot;&gt;(System Control)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="97" width="562" x="1944" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_1" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Dashboard &amp;amp; Analytics&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Sales, Orders, Revenue, Ratings)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="887" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_header_admin_step_1" edge="1" parent="1" source="admin_header" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_2" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Menu&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Add / Edit / Delete Food Items)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="973" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_1_admin_step_2" edge="1" parent="1" source="admin_step_1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_3" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Categories&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Food, Beverages, Desserts, etc.)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1059" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_2_admin_step_3" edge="1" parent="1" source="admin_step_2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_4" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Orders&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(View / Update / Cancel / Refund)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1145" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_3_admin_step_4" edge="1" parent="1" source="admin_step_3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_5" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Staff&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Add / Edit / Role / Attendance)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1231" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_4_admin_step_5" edge="1" parent="1" source="admin_step_4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_6" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Customers&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(View / Block / History)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1317" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_5_admin_step_6" edge="1" parent="1" source="admin_step_5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_7" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Manage Table Bookings&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(View / Approve / Cancel)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1403" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_6_admin_step_7" edge="1" parent="1" source="admin_step_6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_8" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Offers &amp;amp; Promotions&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Coupons, Discounts, Combos)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1489" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_7_admin_step_8" edge="1" parent="1" source="admin_step_7" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_9" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Feedback &amp;amp; Reviews&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(View, Respond, Manage)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1575" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_8_admin_step_9" edge="1" parent="1" source="admin_step_8" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_10" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;Reports &amp;amp; Export&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Sales, Orders, Menu, Staff, Feedback)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1661" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_9_admin_step_10" edge="1" parent="1" source="admin_step_9" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_step_11" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=24;rounded=1;arcSize=12;" value="&lt;b&gt;System Settings&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:21px&quot;&gt;(Payment, Delivery, Taxes, etc.)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="72" width="562" x="1944" y="1747" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_step_10_admin_step_11" edge="1" parent="1" source="admin_step_10" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=1;" target="admin_step_11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_dashboard" edge="1" parent="1" source="customer_role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=1;" target="customer_header" value="">
+          <mxGeometry relative="1" x="-0.0379" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="633" />
+            </Array>
+            <mxPoint x="650" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_staff_dashboard" edge="1" parent="1" source="staff_role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="staff_header" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_admin_dashboard" edge="1" parent="1" source="admin_role" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin_header" value="">
+          <mxGeometry relative="1" x="-0.1005" as="geometry">
+            <Array as="points">
+              <mxPoint x="2225" y="633" />
+            </Array>
+            <mxPoint x="2225" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_staff_database" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="end" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="1657" as="sourcePoint" />
+            <mxPoint x="1590" y="1884" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_admin_database" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;startArrow=none;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=1;entryX=0.996;entryY=0.416;entryDx=0;entryDy=0;entryPerimeter=0;" target="end" value="">
+          <mxGeometry relative="1" x="-0.2594" as="geometry">
+            <Array as="points">
+              <mxPoint x="2225" y="1938.3" />
+            </Array>
+            <mxPoint x="2225" y="1840" as="sourcePoint" />
+            <mxPoint x="1710" y="1939" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;fontSize=27;rounded=1;absoluteArcSize=1;arcSize=60;" value="&lt;b&gt;End&lt;/b&gt;" vertex="1">
+          <mxGeometry height="68" width="230" x="1475" y="1910" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_choose_service" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;shape=rhombus;perimeter=rhombusPerimeter;rounded=0;spacing=0;fontSize=26;" value="&lt;b&gt;Choose&lt;br&gt;Service Type&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="420" x="440" y="1238" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_step_3_customer_choose_service" edge="1" parent="1" source="customer_step_3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_choose_service" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_dinein" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Table Booking&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="340" x="70" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_pickup" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Confirm Pickup&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="340" x="480" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_delivery" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Enter Delivery&lt;br&gt;Address&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="340" x="890" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="e_service_dinein" edge="1" parent="1" source="customer_choose_service" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_dinein" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="1304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_customer_choose_service_customer_pickup" edge="1" parent="1" source="customer_choose_service" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_pickup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_service_delivery" edge="1" parent="1" source="customer_choose_service" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_delivery" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="1304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="service_dinein_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;Dine-in&lt;/b&gt;" vertex="1">
+          <mxGeometry height="34" width="185" x="245" y="1264" as="geometry" />
+        </mxCell>
+        <mxCell id="service_takeaway_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;Takeaway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="155" x="659" y="1381" as="geometry" />
+        </mxCell>
+        <mxCell id="service_delivery_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;Delivery&lt;/b&gt;" vertex="1">
+          <mxGeometry height="34" width="178" x="876" y="1264" as="geometry" />
+        </mxCell>
+        <mxCell id="e_merge_customer_dinein" edge="1" parent="1" source="customer_dinein" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="1580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_merge_customer_pickup" edge="1" parent="1" source="customer_pickup" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="1580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_merge_customer_delivery" edge="1" parent="1" source="customer_delivery" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="1580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_customer_service_merge" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="1580" as="sourcePoint" />
+            <mxPoint x="1060" y="1580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_place_order" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Place Order&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="1617" as="geometry" />
+        </mxCell>
+        <mxCell id="e_merge_place_order" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_place_order" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="1580" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="customer_make_payment" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Make Payment&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="1748" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_place_order_customer_make_payment" edge="1" parent="1" source="customer_place_order" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_make_payment" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_payment_success" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;shape=rhombus;perimeter=rhombusPerimeter;rounded=0;spacing=0;fontSize=26;" value="&lt;b&gt;Payment&lt;br&gt;Successful?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="420" x="440" y="1880" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_make_payment_customer_payment_success" edge="1" parent="1" source="customer_make_payment" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_payment_success" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_payment_no" edge="1" parent="1" source="customer_payment_success" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_make_payment" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="1946" />
+              <mxPoint x="230" y="1792" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payment_no_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;No&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="84" x="324" y="1908" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_order_confirmation" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Order Confirmation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="2055" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_payment_success_customer_order_confirmation" edge="1" parent="1" source="customer_payment_success" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_order_confirmation" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_yes_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;Yes&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="85" x="662" y="2014" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_cancel_decision" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;shape=rhombus;perimeter=rhombusPerimeter;rounded=0;spacing=0;fontSize=26;" value="&lt;b&gt;Cancel&lt;br&gt;Order?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="132" width="420" x="440" y="2188" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_order_confirmation_customer_cancel_decision" edge="1" parent="1" source="customer_order_confirmation" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_cancel_decision" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_cancel_order" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Cancel Order&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="265" x="960" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_refund_payment" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Refund Payment&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="265" x="960" y="2500" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_refund_status" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Refund Status&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="265" x="960" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cancel_yes" edge="1" parent="1" source="customer_cancel_decision" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_cancel_order" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1092.5" y="2254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel_yes_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;Yes&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="86" x="940" y="2216" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_cancel_order_customer_refund_payment" edge="1" parent="1" source="customer_cancel_order" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_refund_payment" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_refund_payment_customer_refund_status" edge="1" parent="1" source="customer_refund_payment" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_refund_status" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_track_order" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Track Order&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_order_completed" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Order Completed&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="2500" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_view_bill" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;View Bill&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_feedback" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;arcSize=12;fontSize=24;" value="&lt;b&gt;Give Feedback &amp;amp; Review&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="552" x="374" y="2760" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_cancel_decision_customer_track_order" edge="1" parent="1" source="customer_cancel_decision" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_track_order" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel_no_label" parent="1" style="shape=label;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;strokeWidth=0;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#000000;spacing=0;fontSize=24;" value="&lt;b&gt;No&lt;/b&gt;" vertex="1">
+          <mxGeometry height="33" width="85" x="662" y="2324" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_track_order_customer_order_completed" edge="1" parent="1" source="customer_track_order" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_order_completed" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_order_completed_customer_view_bill" edge="1" parent="1" source="customer_order_completed" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_view_bill" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_view_bill_customer_feedback" edge="1" parent="1" source="customer_view_bill" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_feedback" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer_end" parent="1" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;spacing=8;align=center;rounded=1;absoluteArcSize=1;arcSize=60;fontSize=24;" value="&lt;b&gt;End&lt;/b&gt;" vertex="1">
+          <mxGeometry height="68" width="230" x="535" y="2960" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_feedback_customer_end" edge="1" parent="1" source="customer_feedback" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_refund_end" edge="1" parent="1" source="customer_refund_status" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#000000;strokeWidth=3;endFill=1;startArrow=none;endSize=9;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitPerimeter=1;entryPerimeter=1;" target="customer_end" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1092.5" y="2994" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

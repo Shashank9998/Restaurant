@@ -1,0 +1,43 @@
+﻿{% extends 'panel/base.html' %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="panel-title">
+  <div><span class="panel-kicker"><i class="bi bi-person-circle"></i> Account settings</span><h1>My profile</h1><p>Manage the contact details connected to your workspace account.</p></div>
+</div>
+<div class="profile-layout panel-profile-layout">
+  <aside class="profile-summary paper">
+    <div class="profile-avatar">{{ user.first_name|default:user.email|slice:':1'|upper }}</div>
+    <h2>{{ user.get_full_name|default:user.email }}</h2>
+    <p>{{ user.email }}</p>
+    <div class="profile-summary-divider"></div>
+    <div class="profile-summary-row"><i class="bi bi-shield-check"></i><span>{% if user.manager %}Administrator{% else %}Staff member{% endif %}</span></div>
+    <div class="profile-summary-row"><i class="bi bi-calendar3"></i><span>Member since {{ user.date_joined|date:'F Y' }}</span></div>
+  </aside>
+  <form method="post" class="profile-form paper">
+    {% csrf_token %}
+    <section class="profile-form-section">
+      <div class="profile-section-heading"><span class="profile-section-icon"><i class="bi bi-person-lines-fill"></i></span><div><h2>Personal details</h2><p>Your name and contact information.</p></div></div>
+      <div class="profile-fields-grid">
+        {% include 'restaurant/profile_field.html' with field=form.first_name %}
+        {% include 'restaurant/profile_field.html' with field=form.last_name %}
+        {% include 'restaurant/profile_field.html' with field=form.email %}
+        {% include 'restaurant/profile_field.html' with field=form.phone %}
+        {% if not user.manager %}{% include 'restaurant/profile_field.html' with field=form.date_of_birth %}{% endif %}
+      </div>
+    </section>
+    {% if not user.manager %}
+    <section class="profile-form-section profile-address-section">
+      <div class="profile-section-heading"><span class="profile-section-icon"><i class="bi bi-geo-alt"></i></span><div><h2>Address details</h2><p>Keep an address on your account for restaurant records.</p></div></div>
+      <div class="profile-fields-grid">
+        {% include 'restaurant/profile_field.html' with field=form.address_line_1 full=True %}
+        {% include 'restaurant/profile_field.html' with field=form.address_line_2 full=True %}
+        {% include 'restaurant/profile_field.html' with field=form.city %}
+        {% include 'restaurant/profile_field.html' with field=form.state %}
+        {% include 'restaurant/profile_field.html' with field=form.postal_code %}
+      </div>
+    </section>
+    {% endif %}
+    <div class="profile-form-footer"><span><i class="bi bi-lock"></i> Your account details stay private.</span><button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i> Save changes</button></div>
+  </form>
+</div>
+{% endblock %}
